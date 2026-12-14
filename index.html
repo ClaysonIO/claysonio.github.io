@@ -21,6 +21,7 @@
     <a href="#preferences">preferences</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
+    <a href="/blog/">Blog</a>
     <label for="theme-toggle" class="theme-toggle-label" title="Toggle dark/light mode">
       <span class="icon-dark">☽</span>
       <span class="icon-light">☀</span>
@@ -54,7 +55,7 @@
         <div class="timeline-date">2019 – Present</div>
         <div class="timeline-content">
           <div class="org"><a href="https://www.autodesk.com" target="_blank" rel="noopener">Autodesk</a></div>
-          <div class="role">Senior Technical Consultant</div>
+          <div class="role">Senior Technical Consultant → Senior Principal Technical Consultant</div>
         </div>
       </div>
 
@@ -119,7 +120,6 @@
       <div class="preference-card">
         <h3>Preferred Tools</h3>
         <ul>
-          <li>Cursor</li>
           <li>Claude Code</li>
           <li>WebStorm</li>
           <li>Autodesk Platform Services</li>
@@ -167,7 +167,19 @@
       <div class="project-card">
         <h4><a href="https://www.github.com/ClaysonIO" target="_blank" rel="noopener">Hobby Projects</a></h4>
         <ul>
-          <li>Permajournal</li>
+          <li><a href="https://www.clayson.io/snowflake-maker/" target="_blank" rel="noopener">Snowflake Maker</a></li>
+          <li><a href="https://www.clayson.io/quick-book-of-mormon/" target="_blank" rel="noopener">Quick Book of Mormon</a></li>
+          <li><a href="https://checkers.clayson.io" target="_blank" rel="noopener">Rosé &amp; Gold Checkers</a></li>
+          <li><a href="https://www.clayson.io/permajournal-android/" target="_blank" rel="noopener">Permajournal</a></li>
+          <li><a href="https://www.clayson.io/todo-list/" target="_blank" rel="noopener">Quick Todo</a></li>
+          <li><a href="https://www.clayson.io/digihitch-rebuild/" target="_blank" rel="noopener">digihitch Rebuild</a></li>
+          <li><a href="https://breath.clayson.io" target="_blank" rel="noopener">Breath Counter</a></li>
+          <li><a href="https://www.clayson.io/word-cards/" target="_blank" rel="noopener">Word Cards</a></li>
+          <li><a href="https://www.clayson.io/coloring-book/" target="_blank" rel="noopener">Coloring Book</a></li>
+          <li><a href="https://www.clayson.io/american-mahjong/" target="_blank" rel="noopener">American Mahjong</a></li>
+          <li><a href="https://rapidreader.clayson.io" target="_blank" rel="noopener">Rapid Reader</a></li>
+          <li><a href="https://siteblocker.clayson.io" target="_blank" rel="noopener">Site Blocker</a></li>
+          <li><a href="https://scheduled-pages.clayson.io" target="_blank" rel="noopener">Scheduled Pages</a></li>
           <li>Game Timer</li>
         </ul>
       </div>
@@ -218,15 +230,30 @@
       <a class="contact-link" href="https://www.linkedin.com/in/dclayson/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="contact-link" href="https://github.com/ClaysonIO" target="_blank" rel="noopener">GitHub</a>
       <a class="contact-link" href="mailto:daniel@clayson.io">Email</a>
-      <a class="contact-link" href="https://calendly.com/claysonio/30min" target="_blank" rel="noopener">Schedule a Call</a>
     </div>
+  </section>
+
+  <section id="blog">
+    <h2>From the Blog</h2>
+    <div class="post-list" id="recent-posts">
+      <p class="post-empty">Loading posts…</p>
+    </div>
+    <p class="blog-more"><a href="/blog/">All posts →</a></p>
   </section>
 
 </main>
 
 <footer>
   <p>www.clayson.io</p>
+  <p>© <span id="copyright-year">2026</span> Daniel Clayson. All rights reserved.</p>
+  <p>Opinions expressed here are my own and not those of my employers. Product names and trademarks belong to their respective owners.</p>
 </footer>
+
+<script src="/blog/blog.js"></script>
+<script>
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  Blog.renderList(document.getElementById('recent-posts'), 3);
+</script>
 
 <script async src="https://analytics.clayson.io/tracker.js" data-ackee-server="https://analytics.clayson.io" data-ackee-domain-id="8b046da0-091e-4138-bcbc-36abd3d1a3f5"></script>
 </body>
