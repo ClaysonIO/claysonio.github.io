@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Daniel Clayson's blog.">
+  <link rel="icon" type="image/x-icon" href="/images/favicon-32.png">
+  <title>Blog — Daniel Clayson</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<input type="checkbox" id="theme-toggle" aria-label="Toggle dark/light mode">
+
+<nav>
+  <div class="nav-inner">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#contact">Contact</a>
+    <label for="theme-toggle" class="theme-toggle-label" title="Toggle dark/light mode">
+      <span class="icon-dark">☽</span>
+      <span class="icon-light">☀</span>
+    </label>
+  </div>
+</nav>
+
+<div class="blog-header" id="blog-header">
+  <h1>Blog</h1>
+</div>
+
+<main>
+  <section>
+    <div class="post-list" id="posts">
+      <p class="post-empty">Loading…</p>
+    </div>
+    <article class="post-body" id="post" hidden></article>
+    <p class="blog-more" id="back-link" hidden><a href="/blog/">← All posts</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>www.clayson.io</p>
+  <p>© <span id="copyright-year">2026</span> Daniel Clayson. All rights reserved.</p>
+  <p>Opinions expressed here are my own and not those of my employers. Product names and trademarks belong to their respective owners.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="/blog/blog.js"></script>
+<script>
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+  const slug = new URLSearchParams(location.search).get('post');
+  if (slug) {
+    const post = document.getElementById('post');
+    document.getElementById('blog-header').hidden = true;
+    document.getElementById('posts').hidden = true;
+    document.getElementById('back-link').hidden = false;
+    post.hidden = false;
+    post.textContent = 'Loading…';
+    Blog.renderPost(post, slug);
+  } else {
+    Blog.renderList(document.getElementById('posts'));
+  }
+</script>
+<script async src="https://analytics.clayson.io/tracker.js" data-ackee-server="https://analytics.clayson.io" data-ackee-domain-id="8b046da0-091e-4138-bcbc-36abd3d1a3f5"></script>
+</body>
+</html>

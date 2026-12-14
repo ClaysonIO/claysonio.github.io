@@ -1,0 +1,41 @@
+name: Update blog index
+
+# Rebuilds blog/posts.json whenever a post changes, so post dates follow
+# the last edit on GitHub.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'blog/posts/**'
+      - 'scripts/build-blog.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-blog.mjs
+      - name: Commit the index if it changed
+        run: |
+          git add blog/posts.json
+          if git diff --cached --quiet; then
+            echo "Blog index is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update blog index"
+          git push
