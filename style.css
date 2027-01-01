@@ -312,8 +312,15 @@ section h2::after {
 }
 
 /* ============================================================
-   Section: History / Timeline
+   About: History / Timeline
    ============================================================ */
+.about-subhead {
+  margin-top: 3rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  scroll-margin-top: 4rem;
+}
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -350,42 +357,6 @@ section h2::after {
   font-size: 0.87rem;
   color: var(--text-muted);
   margin-top: 0.15rem;
-}
-
-/* ============================================================
-   Section: preferences — Cards grid
-   ============================================================ */
-.preferences-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.preference-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.4rem;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-
-.preference-card h3 {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
-}
-
-.preference-card ul li::before {
-  display: none;
-}
-
-.preference-card ul li {
-  font-size: 0.88rem;
-  padding: 0.1rem 0;
 }
 
 /* ============================================================
@@ -756,10 +727,6 @@ footer p + p {
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 0.2rem;
-  }
-
-  .preferences-grid {
-    grid-template-columns: 1fr;
   }
 
   .project-tiles {
